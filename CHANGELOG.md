@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/henchoznoe/Portfolio/compare/v1.5.1...v1.6.0) (2026-12-01)
+
+### Features
+
+* **portfolio:** add the Aparté Events case study ([714c173](https://github.com/henchoznoe/Portfolio/commit/714c17338de6aa0645e693928d13dfd95e6932ac))
+
 ## [1.5.1](https://github.com/henchoznoe/Portfolio/compare/v1.5.0...v1.5.1) (2026-11-27)
 
 ### Bug Fixes
