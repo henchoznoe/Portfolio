@@ -13,3 +13,8 @@ Property: `henchoznoe.ch`. The baseline below is from before the Aparté Events 
 - **Sitemap.** Google last read the submitted sitemap on November 23 and reported success with 12 discovered URLs.
 - **Pages.** The report updated November 27 showed 11 indexed URLs and eight exclusions. Four exclusions were the HTTP, HTTPS and `www` root redirects. Two were the crawled assets `/og/fr` and `/apple-icon`. The reported 404 was `/tournaments` on the portfolio domain, which is outside the portfolio routes and sitemap. The only editorial exclusion was `/en/projects/le-caramel-artisanal`, which was discovered and awaiting a crawl in that report.
 - **Experience and enhancements.** HTTPS showed zero critical issues, and the profile-page report showed one valid item and zero invalid items. Core Web Vitals lacked enough field data for mobile and desktop.
+
+## After deployment, December 1, 2026
+
+- The public sitemap served all 14 URLs. Search Console accepted the resubmission. Its last processed snapshot still showed 12 discovered URLs and a November 23 read date immediately after submission.
+- URL Inspection's live test confirmed that Google can access and index both the [French case study](https://henchoznoe.ch/fr/projets/aparte-events) and the [English case study](https://henchoznoe.ch/en/projects/aparte-events). Search Console accepted both indexing requests and added the URLs to its priority crawl queue. Indexing was pending at the time of verification.
