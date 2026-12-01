@@ -59,6 +59,8 @@ See [docs/releasing.md](docs/releasing.md) for the workflow, GitHub/Vercel setti
 
 See [docs/verification.md](docs/verification.md) for observed local results and remote verification limits.
 
+See [docs/seo.md](docs/seo.md) for Search Console findings and the site's indexing setup.
+
 ## License
 
 Code is licensed under MIT. Manrope uses the SIL Open Font License included in `app/fonts/Manrope-LICENSE.txt`. Portraits and screenshots illustrate their author's work.

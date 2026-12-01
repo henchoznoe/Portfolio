@@ -2,6 +2,15 @@ import type { Metadata } from 'next'
 import { type Locale, projectPath, siteConfig } from './portfolio'
 import { additionalProjects, type Project, projects } from './projects'
 
+const localizedPageUrl = (locale: Locale, slug?: string) =>
+  `${siteConfig.url}${slug ? projectPath(locale, slug) : `/${locale}`}`
+
+export const languageAlternates = (slug?: string) => ({
+  'fr-CH': localizedPageUrl('fr', slug),
+  en: localizedPageUrl('en', slug),
+  'x-default': localizedPageUrl('fr', slug),
+})
+
 export const pageMetadata = (locale: Locale, project?: Project): Metadata => {
   const title = project
     ? `${project.name} — Noé Henchoz`
@@ -9,33 +18,32 @@ export const pageMetadata = (locale: Locale, project?: Project): Metadata => {
   const description = project
     ? project.text[locale].summary
     : siteConfig.description[locale]
-  const path = project ? projectPath(locale, project.slug) : `/${locale}`
+  const url = localizedPageUrl(locale, project?.slug)
+  const image = project?.cover
+    ? { url: project.cover, alt: project.text[locale].coverCaption }
+    : { url: `/og/${locale}`, width: 1200, height: 630, alt: title }
   return {
     title,
     description,
     alternates: {
-      canonical: path,
-      languages: {
-        'fr-CH': project ? projectPath('fr', project.slug) : '/fr',
-        en: project ? projectPath('en', project.slug) : '/en',
-        'x-default': project ? projectPath('fr', project.slug) : '/fr',
-      },
+      canonical: url,
+      languages: languageAlternates(project?.slug),
     },
     openGraph: {
       type: 'website',
       title,
       description,
-      url: path,
+      url,
       siteName: siteConfig.name,
       locale: locale === 'fr' ? 'fr_CH' : 'en_GB',
       alternateLocale: locale === 'fr' ? 'en_GB' : 'fr_CH',
-      images: [{ url: `/og/${locale}`, width: 1200, height: 630, alt: title }],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [`/og/${locale}`],
+      images: [image],
     },
   }
 }

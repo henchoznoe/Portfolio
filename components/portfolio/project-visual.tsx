@@ -78,11 +78,7 @@ export const ProjectVisual = ({
             <i className="size-1 rounded-full bg-[#d5d9d2]" />
             <span className="ml-2.5 font-mono text-[7px] text-[#697168]">
               {project.website?.replace('https://', '')}
-              {detail
-                ? project.slug === 'arbeaute'
-                  ? '/reservation'
-                  : '/tournaments'
-                : ''}
+              {detail && project.detailPath}
             </span>
           </div>
           <Image
