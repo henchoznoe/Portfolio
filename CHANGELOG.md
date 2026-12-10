@@ -1,3 +1,13 @@
+## [1.7.0](https://github.com/henchoznoe/Portfolio/compare/v1.6.0...v1.7.0) (2026-12-10)
+
+### Features
+
+* **portfolio:** add Jardin and Yoga project links ([f9dfa3c](https://github.com/henchoznoe/Portfolio/commit/f9dfa3c850fcc5e4e5fafae0dbb9feecea8d6c3b))
+
+### Maintenance
+
+* merge develop into main ([7ffb14f](https://github.com/henchoznoe/Portfolio/commit/7ffb14f6a7378042330bc06a9ba1d6b4aed7b196))
+
 ## [1.6.0](https://github.com/henchoznoe/Portfolio/compare/v1.5.1...v1.6.0) (2026-12-01)
 
 ### Features
