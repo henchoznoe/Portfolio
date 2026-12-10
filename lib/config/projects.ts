@@ -484,6 +484,22 @@ export const projects: Project[] = [
 
 export const additionalProjects = [
   {
+    name: 'Le Jardin des Étoiles',
+    href: 'https://lejardindesetoiles.ch/',
+    type: {
+      fr: 'Site vitrine · Ateliers en forêt et chant prénatal',
+      en: 'Showcase website · Forest workshops and prenatal singing',
+    },
+  },
+  {
+    name: 'Yoga avec Stéphanie',
+    href: 'https://yoga.lejardindesetoiles.ch/',
+    type: {
+      fr: 'Site vitrine · Cours de yoga en Gruyère',
+      en: 'Showcase website · Yoga classes in Gruyère',
+    },
+  },
+  {
     name: 'NexTemplate',
     href: 'https://github.com/henchoznoe/NexTemplate',
     type: {
