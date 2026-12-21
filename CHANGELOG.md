@@ -1,3 +1,9 @@
+## [1.7.2](https://github.com/henchoznoe/Portfolio/compare/v1.7.1...v1.7.2) (2026-12-21)
+
+### Maintenance
+
+* fix userId in CSRF PoC ([c1987e9](https://github.com/henchoznoe/Portfolio/commit/c1987e94fb0915cb4485517d2999d3c1b86f44c5))
+
 ## [1.7.1](https://github.com/henchoznoe/Portfolio/compare/v1.7.0...v1.7.1) (2026-12-21)
 
 ### Maintenance
