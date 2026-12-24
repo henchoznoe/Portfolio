@@ -99,7 +99,6 @@ interface PortfolioCopy {
     decisions: string
     challenge: string
     result: string
-    upcoming: string
     code: string
     internal: string
     privateSource: string
@@ -272,7 +271,6 @@ export const copy: Localized<PortfolioCopy> = {
       decisions: 'Les choix techniques',
       challenge: 'Une difficulté concrète',
       result: 'Le résultat',
-      upcoming: 'La suite',
       code: 'Explorer le code',
       internal: 'Projet interne à l’EMF',
       privateSource: 'Code source privé',
@@ -444,7 +442,6 @@ export const copy: Localized<PortfolioCopy> = {
       decisions: 'Technical decisions',
       challenge: 'A practical challenge',
       result: 'The result',
-      upcoming: 'What’s next',
       code: 'Explore the code',
       internal: 'Internal EMF project',
       privateSource: 'Private source code',

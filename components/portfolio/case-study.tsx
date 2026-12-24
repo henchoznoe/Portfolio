@@ -120,11 +120,6 @@ export const CaseStudy = ({ project, locale }: Readonly<CaseStudyProps>) => {
           <Chapter title={t.result}>
             <p>{text.result}</p>
           </Chapter>
-          {text.next ? (
-            <Chapter title={t.upcoming}>
-              <p>{text.next}</p>
-            </Chapter>
-          ) : null}
           <Link
             className="flex items-center justify-between gap-6 border-t border-line py-10 transition-colors duration-150 hover:text-accent md:py-12"
             href={projectPath(locale, next.slug)}

@@ -10,8 +10,6 @@ interface ProjectText {
   decisions: { title: string; text: string }[]
   challenge: string
   result: string
-  /** Work in progress and ideas, never presented as delivered. */
-  next?: string
   coverCaption: string
   detailCaption: string
 }
@@ -73,8 +71,7 @@ export const projects: Project[] = [
         challenge:
           'Deux personnes peuvent choisir la même heure au même moment. PostgreSQL savait refuser des rendez-vous qui se chevauchent avec une contrainte d’exclusion, que MariaDB ne propose pas. Chaque réservation prend donc un verrou avant de recalculer les heures libres, et des triggers relisent les rendez-vous au moment d’écrire. Même si le code se trompe, la base refuse le doublon.',
         result:
-          'L’institut dispose d’un site, d’une réservation en ligne et d’un outil de gestion réunis au même endroit, sur un hébergement qui lui appartient. Le projet continue d’évoluer avec ses retours.',
-        next: 'Une page par famille de soins, les avis Google, la prochaine heure libre affichée sur chaque soin et une mesure des visites sans cookie sont en développement. Une liste d’attente, une aide pour choisir son soin et des articles de conseil sont envisagés ensuite.',
+          'L’institut dispose d’un site, d’une réservation en ligne et d’un outil de gestion réunis au même endroit, sur un hébergement qui lui appartient.',
         coverCaption: 'L’accueil du site Arbeauté.',
         detailCaption: 'La première étape de la réservation : choisir un soin.',
       },
@@ -113,8 +110,7 @@ export const projects: Project[] = [
         challenge:
           'Two people can pick the same time at the same moment. PostgreSQL could refuse overlapping appointments with an exclusion constraint, which MariaDB does not offer. Each booking therefore takes a lock before recalculating the free times, and triggers read the appointments again at the moment of writing. Even if the code is wrong, the database refuses the duplicate.',
         result:
-          'The salon has a website, online booking and a management tool in one place, on hosting it owns. The project keeps evolving with its feedback.',
-        next: 'A page for each treatment family, Google reviews, the next free time on each treatment and cookie-free visit statistics are in development. A waiting list, help with choosing a treatment and advice articles are being considered after that.',
+          'The salon has a website, online booking and a management tool in one place, on hosting it owns.',
         coverCaption: 'The Arbeauté homepage.',
         detailCaption: 'The first step of a booking: choosing a treatment.',
       },
