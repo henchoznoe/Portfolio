@@ -1,3 +1,18 @@
+## [1.8.0](https://github.com/henchoznoe/Portfolio/compare/v1.7.2...v1.8.0) (2026-12-24)
+
+### Features
+
+* **portfolio:** redesign the site and update the Arbeauté case study ([93054c2](https://github.com/henchoznoe/Portfolio/commit/93054c26dc09d17d0da715c25e52c495543a8a5e))
+
+### Bug Fixes
+
+* **portfolio:** describe only what Arbeauté has in production ([2f49f1c](https://github.com/henchoznoe/Portfolio/commit/2f49f1cc4c916027cf531fd8611a34bb16a75ac1))
+
+### Maintenance
+
+* **sync:** merge main into develop ([e2959b4](https://github.com/henchoznoe/Portfolio/commit/e2959b475ab37024a77ccfc4c5770c535d52fa08))
+* **sync:** merge main into develop ([29e27e2](https://github.com/henchoznoe/Portfolio/commit/29e27e2447635e514cdb7698df3d28a3699367cf))
+
 ## [1.7.2](https://github.com/henchoznoe/Portfolio/compare/v1.7.1...v1.7.2) (2026-12-21)
 
 ### Maintenance
