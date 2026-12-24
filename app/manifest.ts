@@ -7,8 +7,8 @@ const manifest = (): MetadataRoute.Manifest => ({
   description: siteConfig.description.fr,
   start_url: '/fr',
   display: 'standalone',
-  background_color: '#f7f9fc',
-  theme_color: '#f7f9fc',
+  background_color: '#fafafa',
+  theme_color: '#fafafa',
   icons: [
     {
       src: '/icon',

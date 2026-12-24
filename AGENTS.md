@@ -8,11 +8,15 @@
 
 ## Architecture
 
-Next.js App Router, TypeScript strict, Tailwind v4 and Framer Motion. The dynamic root layout in `app/[locale]/layout.tsx` sets the HTML language and loads local Manrope. `/` redirects according to the saved language choice or browser Accept-Language (French fallback); project route segments are localized. Pages are statically generated. The global 404 supports invalid locales and uses `experimental.globalNotFound`.
+Next.js App Router, TypeScript strict and Tailwind v4. The dynamic root layout in `app/[locale]/layout.tsx` sets the HTML language and loads local Manrope. `/` redirects according to the saved language choice or browser Accept-Language (French fallback); project route segments are localized. Pages are statically generated. The global 404 supports invalid locales and uses `experimental.globalNotFound`.
 
 Content belongs in typed `lib/config/portfolio.ts` and `lib/config/projects.ts`. Maintain equivalent French and English information. Metadata, sitemap and structured data share these sources. Do not invent experience, outcomes, mastery ratings, public links or screenshots. Consult `docs/content-sources.md`.
 
-Keep content components on the server. Only header interactions and the small reveal component are client components. Use light theme, native scrolling, keyboard navigation, visible focus and reduced-motion support. The site must work with animations disabled.
+Keep content components on the server. Only the header is a client component. Use light theme, native scrolling, keyboard navigation, visible focus and reduced-motion support. There are no entrance animations: content is visible at once.
+
+## Visual direction
+
+The interface stays quiet (one neutral ramp, one blue accent) and the project captures carry the color. Every project is signed with its real address (`LiveAddress`). Do not bring back uppercase or numbered eyebrows, text under 13 px, tag pills, fake browser frames, two-tone headlines, decorative icons or scroll reveals. Rename a capture when its content changes: optimized images are cached by URL.
 
 ## Language and toolchain
 
