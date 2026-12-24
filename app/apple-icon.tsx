@@ -8,8 +8,8 @@ const AppleIcon = () =>
     <div
       style={{
         alignItems: 'center',
-        background: '#f7f9fc',
-        color: '#1e293b',
+        background: '#fafafa',
+        color: '#17181a',
         display: 'flex',
         fontSize: 112,
         fontWeight: 700,

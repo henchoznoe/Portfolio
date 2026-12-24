@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -29,6 +29,7 @@ export const Header = ({ locale, labels }: Readonly<HeaderProps>) => {
     { id: 'projects', label: labels.projects },
     { id: 'about', label: labels.about },
     { id: 'skills', label: labels.skills },
+    { id: 'contact', label: labels.contact },
   ]
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export const Header = ({ locale, labels }: Readonly<HeaderProps>) => {
       const current = [
         'home',
         'projects',
+        'more',
         'about',
         'skills',
         'life',
@@ -71,85 +73,74 @@ export const Header = ({ locale, labels }: Readonly<HeaderProps>) => {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/96">
-      <div
-        className={cn(
-          container,
-          'flex h-[calc(var(--header-height)-1px)] items-center justify-between gap-8',
-        )}
-      >
+    <header className="sticky top-0 z-30 border-b border-line bg-paper">
+      <div className={cn(container, 'flex h-16 items-center gap-6')}>
         <Link
           href={`/${locale}`}
-          className={wordmark}
+          className={cn(wordmark, 'mr-auto')}
           aria-label={`N/H — ${labels.home}`}
           onClick={() => setOpen(false)}
         >
           N<span>/</span>H
         </Link>
-        <nav
-          className="ml-auto hidden gap-6.5 min-[600px]:flex min-[820px]:mr-5 min-[820px]:gap-5.5 min-[1100px]:mr-16 min-[1100px]:gap-8 [&>a]:text-[13px] [&>a]:transition-colors [&>a]:duration-200 [&>a:hover]:text-accent"
-          aria-label={labels.label}
-        >
+        <nav className="hidden gap-8 md:flex" aria-label={labels.label}>
           {links.map(link => (
-            <Link key={link.id} href={`/${locale}#${link.id}`}>
+            <Link
+              key={link.id}
+              className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-accent"
+              href={`/${locale}#${link.id}`}
+            >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-5 min-[600px]:gap-5.5 min-[1100px]:gap-8">
-          <a
-            className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] hover:text-accent"
-            href={`${alternate}${pathname === `/${locale}` ? section : ''}`}
-            hrefLang={otherLocale}
-            lang={otherLocale}
-            aria-label={`${locale.toUpperCase()} / ${otherLocale.toUpperCase()} — ${otherLocale === 'en' ? 'Read in English' : 'Lire en français'}`}
-            onClick={() => {
-              const secure =
-                window.location.protocol === 'https:' ? '; Secure' : ''
-              // biome-ignore lint/suspicious/noDocumentCookie: Keep language preferences compatible with browsers without the Cookie Store API.
-              document.cookie = `portfolio-locale=${otherLocale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
-            }}
-          >
-            <span className="font-bold">{locale.toUpperCase()}</span>
-            <span aria-hidden="true" className="text-[#7c879a]">
-              /
-            </span>
-            <span>{otherLocale.toUpperCase()}</span>
-          </a>
-          <Link
-            className="hidden items-center gap-3.5 border-b border-ink py-2.5 text-[13px] min-[820px]:inline-flex [&_svg]:transition-transform [&_svg]:duration-250 [&:hover_svg]:translate-x-0.5 [&:hover_svg]:-translate-y-0.5"
-            href={`/${locale}#contact`}
-          >
-            {labels.contact}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-          <button
-            ref={menuButton}
-            className="flex border-0 bg-transparent py-2.5 pl-2.5 min-[600px]:hidden"
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? labels.close : labels.menu}
-            onClick={() => setOpen(value => !value)}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+        <a
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-accent md:ml-4"
+          href={`${alternate}${pathname === `/${locale}` ? section : ''}`}
+          hrefLang={otherLocale}
+          lang={otherLocale}
+          aria-label={`${locale.toUpperCase()} / ${otherLocale.toUpperCase()} — ${otherLocale === 'en' ? 'Read in English' : 'Lire en français'}`}
+          onClick={() => {
+            const secure =
+              window.location.protocol === 'https:' ? '; Secure' : ''
+            // biome-ignore lint/suspicious/noDocumentCookie: Keep language preferences compatible with browsers without the Cookie Store API.
+            document.cookie = `portfolio-locale=${otherLocale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
+          }}
+        >
+          <span className="font-semibold text-ink">{locale.toUpperCase()}</span>
+          <span aria-hidden="true">/</span>
+          <span>{otherLocale.toUpperCase()}</span>
+        </a>
+        <button
+          ref={menuButton}
+          className="-mr-2.5 flex size-11 items-center justify-center md:hidden"
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? labels.close : labels.menu}
+          onClick={() => setOpen(value => !value)}
+        >
+          {open ? (
+            <X size={22} strokeWidth={1.5} />
+          ) : (
+            <Menu size={22} strokeWidth={1.5} />
+          )}
+        </button>
       </div>
       <nav
         id="mobile-menu"
-        className="absolute inset-x-0 top-full border-y border-line bg-paper px-6 pt-2.5 pb-6 shadow-[0_12px_20px_rgb(30_41_59/6%)] min-[600px]:hidden [&>a]:flex [&>a]:justify-between [&>a]:py-3.75"
+        className="absolute inset-x-0 top-full border-b border-line bg-paper px-5 py-2 md:hidden"
         aria-label={labels.label}
         hidden={!open}
       >
-        {[...links, { id: 'contact', label: labels.contact }].map(link => (
+        {links.map(link => (
           <Link
             key={link.id}
+            className="flex min-h-12 items-center text-lg"
             href={`/${locale}#${link.id}`}
             onClick={() => setOpen(false)}
           >
             {link.label}
-            <ArrowUpRight size={19} aria-hidden="true" />
           </Link>
         ))}
       </nav>

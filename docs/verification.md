@@ -1,5 +1,13 @@
 # Local verification
 
+## Redesign and Arbeauté update — December 25, 2026
+
+- Node **24.21.0** and pnpm **12.11.2**. Biome, knip, TypeScript and the 19 release tests passed. `next build` stops on its first run to report the Next.js **16.4.0** security advisory and succeeds on retry; the upgrade is left to its own dependency PR.
+- Checked in headless Chrome, with no horizontal overflow or broken image: French home at 360 and 1440 px, English home at 768 and 1440 px, and the Arbeauté (360, 1440), Le Caramel Artisanal (360), NetViewer (768) and GitSetup (1440) case studies.
+- The mobile menu opens, closes with Escape and restores focus. The language switch keeps the current section. Project addresses stay clickable above the card link.
+- Both home pages, both Arbeauté case studies, `/og/fr` and the sitemap return 200; an unknown project and an unknown locale return 404. The sitemap lists 14 URLs.
+- Lighthouse and screen readers were not run.
+
 ## Le Caramel Artisanal — November 16, 2026
 
 - Reviewed the private source repository at `6c5816e136fcca4489c372c513268a3d17900d76`, including its GitHub Actions workflow and SSH/rsync deployment scripts. The existing `quality` and `deploy` jobs on that commit both succeeded. This delivery did not run or modify the production pipeline.

@@ -55,20 +55,13 @@ interface PortfolioCopy {
     home: string
   }
   hero: {
-    eyebrow: string
     title: string
-    accent: string
     intro: string
     work: string
     contact: string
-    location: string
-    current: string
-    currentValue: string
-    scroll: string
     portrait: string
   }
   projects: {
-    label: string
     title: string
     intro: string
     read: string
@@ -76,7 +69,6 @@ interface PortfolioCopy {
     moreIntro: string
   }
   about: {
-    label: string
     title: string
     intro: string
     experience: string
@@ -84,17 +76,14 @@ interface PortfolioCopy {
     experiences: TimelineItem[]
     educationItems: TimelineItem[]
   }
-  skills: { label: string; title: string; intro: string; groups: SkillGroup[] }
+  skills: { title: string; intro: string; groups: SkillGroup[] }
   interests: {
-    label: string
     title: string
     intro: string
     items: { title: string; description: string }[]
   }
   contact: {
-    label: string
     title: string
-    accent: string
     intro: string
     email: string
     top: string
@@ -102,7 +91,6 @@ interface PortfolioCopy {
   }
   caseStudy: {
     back: string
-    label: string
     role: string
     scope: string
     tools: string
@@ -111,12 +99,11 @@ interface PortfolioCopy {
     decisions: string
     challenge: string
     result: string
-    visit: string
+    upcoming: string
     code: string
     internal: string
     privateSource: string
     next: string
-    diagram: string
   }
 }
 
@@ -126,7 +113,7 @@ export const copy: Localized<PortfolioCopy> = {
       projects: 'Projets',
       about: 'Parcours',
       skills: 'Compétences',
-      contact: 'Me contacter',
+      contact: 'Contact',
       label: 'Navigation principale',
       menu: 'Ouvrir le menu',
       close: 'Fermer le menu',
@@ -134,31 +121,23 @@ export const copy: Localized<PortfolioCopy> = {
       home: 'Accueil de Noé Henchoz',
     },
     hero: {
-      eyebrow: 'Noé Henchoz / Portfolio',
-      title: 'Développement',
-      accent: 'web & logiciel.',
+      title: 'Noé Henchoz développe des sites et des applications web à Bulle',
       intro:
-        'Étudiant en informatique à la HEIA-FR, orientation développement logiciel. Je développe des applications web et des outils pour des besoins concrets.',
+        'Étudiant en informatique à la HEIA-FR, orientation développement logiciel. J’ai réalisé la réservation en ligne d’un institut de beauté, une plateforme de tournois e-sport et le site d’un collectif de musique électronique.',
       work: 'Voir mes projets',
-      contact: 'Me contacter',
-      location: 'Basé à Bulle, Fribourg',
-      current: 'En ce moment',
-      currentValue: 'Bachelor en informatique · HEIA-FR',
-      scroll: 'Un peu plus bas, mes réalisations',
+      contact: 'M’écrire',
       portrait: 'Portrait de Noé Henchoz',
     },
     projects: {
-      label: '01 — Projets sélectionnés',
-      title: 'Des projets concrets,\nde bout en bout.',
+      title: 'Projets',
       intro:
         'Applications web, outils développeur et projets de formation. Voici une sélection de ce que je construis.',
       read: 'Découvrir le projet',
-      more: 'Et aussi.',
+      more: 'Autres projets',
       moreIntro: 'D’autres projets, à explorer directement.',
     },
     about: {
-      label: '02 — Parcours',
-      title: 'Apprendre.\nMettre en pratique.',
+      title: 'Parcours',
       intro:
         'Mon parcours a commencé à l’EMF, s’est enrichi d’un stage en Irlande et se poursuit à la HEIA-FR. En parallèle des études, je travaille chez Migros et développe mes projets.',
       experience: 'Expériences professionnelles',
@@ -201,8 +180,7 @@ export const copy: Localized<PortfolioCopy> = {
       ],
     },
     skills: {
-      label: '03 — Compétences',
-      title: 'Les outils derrière\nles projets.',
+      title: 'Compétences',
       intro:
         'Des technologies utilisées en formation, en stage et dans mes réalisations personnelles.',
       groups: [
@@ -213,11 +191,12 @@ export const copy: Localized<PortfolioCopy> = {
           skills: [
             'TypeScript',
             'React',
+            'React Router',
             'Next.js',
             'HTML / CSS',
             'Tailwind CSS',
           ],
-          example: 'En pratique : la refonte de NetViewer.',
+          example: 'En pratique : la refonte de NetViewer',
           project: 'netviewer',
         },
         {
@@ -236,7 +215,7 @@ export const copy: Localized<PortfolioCopy> = {
             'MariaDB',
             'JAX-RS',
           ],
-          example: 'En pratique : les réservations d’Arbeauté.',
+          example: 'En pratique : les réservations d’Arbeauté',
           project: 'arbeaute',
         },
         {
@@ -253,14 +232,13 @@ export const copy: Localized<PortfolioCopy> = {
             'Vercel',
             'Biome',
           ],
-          example: 'En pratique : les outils et tests de GitSetup.',
+          example: 'En pratique : les outils et tests de GitSetup',
           project: 'gitsetup',
         },
       ],
     },
     interests: {
-      label: '04 — En dehors du code',
-      title: 'Se dépenser.\nProgresser.',
+      title: 'En dehors du code',
       intro:
         'Le sport occupe une vraie place dans mon quotidien. J’aime l’intensité de l’effort, me dépasser et observer ma progression.',
       items: [
@@ -277,18 +255,15 @@ export const copy: Localized<PortfolioCopy> = {
       ],
     },
     contact: {
-      label: '05 — Contact',
-      title: 'On en',
-      accent: 'discute ?',
+      title: 'On en discute ?',
       intro:
         'Une opportunité, un projet ou simplement l’envie d’échanger sur le développement. Vous pouvez m’écrire.',
       email: 'M’écrire un e-mail',
       top: 'Retour en haut',
-      credit: 'Conçu et développé à Bulle, Suisse.',
+      credit: 'Conçu et développé à Bulle, Suisse',
     },
     caseStudy: {
       back: 'Tous les projets',
-      label: 'Étude de cas',
       role: 'Contribution',
       scope: 'Contexte',
       tools: 'Technologies',
@@ -297,12 +272,11 @@ export const copy: Localized<PortfolioCopy> = {
       decisions: 'Les choix techniques',
       challenge: 'Une difficulté concrète',
       result: 'Le résultat',
-      visit: 'Voir le site',
+      upcoming: 'La suite',
       code: 'Explorer le code',
       internal: 'Projet interne à l’EMF',
       privateSource: 'Code source privé',
       next: 'Projet suivant',
-      diagram: 'Schéma explicatif',
     },
   },
   en: {
@@ -310,7 +284,7 @@ export const copy: Localized<PortfolioCopy> = {
       projects: 'Projects',
       about: 'Background',
       skills: 'Skills',
-      contact: 'Get in touch',
+      contact: 'Contact',
       label: 'Main navigation',
       menu: 'Open menu',
       close: 'Close menu',
@@ -318,31 +292,24 @@ export const copy: Localized<PortfolioCopy> = {
       home: 'Noé Henchoz home',
     },
     hero: {
-      eyebrow: 'Noé Henchoz / Portfolio',
-      title: 'Web & software',
-      accent: 'development.',
+      title:
+        'Noé Henchoz builds websites and web applications in Bulle, Switzerland',
       intro:
-        'Software engineering student at HEIA-FR. I build web applications and tools that address real needs.',
-      work: 'Explore my projects',
-      contact: 'Get in touch',
-      location: 'Based in Bulle, Fribourg',
-      current: 'Right now',
-      currentValue: 'BSc in Computer Science · HEIA-FR',
-      scroll: 'Scroll down to explore my work',
+        'Computer science student at HEIA-FR, specialising in software development. I built the online booking of a beauty salon, an esports tournament platform and the website of an electronic music collective.',
+      work: 'See my projects',
+      contact: 'Email me',
       portrait: 'Portrait of Noé Henchoz',
     },
     projects: {
-      label: '01 — Selected projects',
-      title: 'Practical projects,\nfrom start to finish.',
+      title: 'Projects',
       intro:
         'Web applications, developer tools and coursework. A selection of what I build.',
       read: 'Explore the project',
-      more: 'And a little more.',
+      more: 'Other projects',
       moreIntro: 'More projects to explore directly.',
     },
     about: {
-      label: '02 — Background',
-      title: 'Learn.\nPut it into practice.',
+      title: 'Background',
       intro:
         'My path started at EMF, took me to Ireland for an internship and continues at HEIA-FR. Alongside my studies, I work at Migros and develop my own projects.',
       experience: 'Professional experience',
@@ -385,8 +352,7 @@ export const copy: Localized<PortfolioCopy> = {
       ],
     },
     skills: {
-      label: '03 — Skills',
-      title: 'The tools behind\nthe projects.',
+      title: 'Skills',
       intro:
         'Technologies I use in coursework, professional experience and personal projects.',
       groups: [
@@ -397,11 +363,12 @@ export const copy: Localized<PortfolioCopy> = {
           skills: [
             'TypeScript',
             'React',
+            'React Router',
             'Next.js',
             'HTML / CSS',
             'Tailwind CSS',
           ],
-          example: 'In practice: the NetViewer redesign.',
+          example: 'In practice: the NetViewer redesign',
           project: 'netviewer',
         },
         {
@@ -420,7 +387,7 @@ export const copy: Localized<PortfolioCopy> = {
             'MariaDB',
             'JAX-RS',
           ],
-          example: 'In practice: bookings for Arbeauté.',
+          example: 'In practice: bookings for Arbeauté',
           project: 'arbeaute',
         },
         {
@@ -437,14 +404,13 @@ export const copy: Localized<PortfolioCopy> = {
             'Vercel',
             'Biome',
           ],
-          example: 'In practice: GitSetup’s tooling and tests.',
+          example: 'In practice: GitSetup’s tooling and tests',
           project: 'gitsetup',
         },
       ],
     },
     interests: {
-      label: '04 — Beyond the keyboard',
-      title: 'Stay active.\nMake progress.',
+      title: 'Outside of code',
       intro:
         'Sport is a real part of my everyday life. I enjoy the intensity of physical effort, pushing myself and seeing my progress.',
       items: [
@@ -461,18 +427,15 @@ export const copy: Localized<PortfolioCopy> = {
       ],
     },
     contact: {
-      label: '05 — Contact',
-      title: 'Let’s',
-      accent: 'talk.',
+      title: 'Let’s talk',
       intro:
         'An opportunity, a project or a conversation about development. Feel free to get in touch.',
       email: 'Send me an email',
       top: 'Back to top',
-      credit: 'Designed and developed in Bulle, Switzerland.',
+      credit: 'Designed and developed in Bulle, Switzerland',
     },
     caseStudy: {
       back: 'All projects',
-      label: 'Case study',
       role: 'Contribution',
       scope: 'Context',
       tools: 'Technologies',
@@ -481,12 +444,11 @@ export const copy: Localized<PortfolioCopy> = {
       decisions: 'Technical decisions',
       challenge: 'A practical challenge',
       result: 'The result',
-      visit: 'Visit the website',
+      upcoming: 'What’s next',
       code: 'Explore the code',
       internal: 'Internal EMF project',
       privateSource: 'Private source code',
       next: 'Next project',
-      diagram: 'Explanatory diagram',
     },
   },
 }

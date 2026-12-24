@@ -10,6 +10,8 @@ interface ProjectText {
   decisions: { title: string; text: string }[]
   challenge: string
   result: string
+  /** Work in progress and ideas, never presented as delivered. */
+  next?: string
   coverCaption: string
   detailCaption: string
 }
@@ -17,26 +19,114 @@ interface ProjectText {
 export interface Project {
   slug: string
   name: string
-  number: string
   tags: string[]
   kind: 'website' | 'cli' | 'internal'
   website?: string
   github?: string
   cover?: string
   detailImage?: string
-  detailPath?: string
   text: Localized<ProjectText>
 }
 
 export const projects: Project[] = [
   {
+    slug: 'arbeaute',
+    name: 'Arbeauté',
+    kind: 'website',
+    tags: ['React Router', 'TypeScript', 'PHP', 'MariaDB', 'GitHub Actions'],
+    website: 'https://www.arbeaute-bulle.ch',
+    cover: '/work/captures/arbeaute-homepage.jpg',
+    detailImage: '/work/captures/arbeaute-booking.jpg',
+    text: {
+      fr: {
+        category: 'Site et réservation en ligne',
+        summary:
+          'Le site d’un institut de beauté à Bulle, sa réservation en ligne et l’outil avec lequel il gère ses journées.',
+        role: 'Conception, développement et mise en production',
+        scope: 'Institut de beauté indépendant · Bulle',
+        context:
+          'Arbeauté est tenu par une seule personne, qui reçoit sur rendez-vous. Le site doit présenter les soins, laisser la clientèle réserver à toute heure et donner à la praticienne un outil pour organiser ses journées. La première version tournait sur Next.js et PostgreSQL, sur mon propre compte Vercel. L’institut devait pouvoir posséder et payer lui-même son hébergement.',
+        contribution:
+          'J’ai réécrit l’application pour un hébergement mutualisé Hostinger, au nom de l’institut : pages publiques prérendues avec React Router, API en PHP et base MariaDB. J’ai aussi repensé l’identité visuelle, le parcours de réservation et l’administration. La nouvelle version est en ligne depuis le 22 décembre 2026.',
+        decisions: [
+          {
+            title: 'Réserver sans compte ni mot de passe',
+            text: 'La réservation pose une question par écran : le soin, la date, les coordonnées, la vérification. On peut enchaîner plusieurs soins, choisir plusieurs dates ou utiliser une séance de forfait. Pour retrouver ses rendez-vous, un code reçu par e-mail suffit.',
+          },
+          {
+            title: 'Une seule règle d’annulation',
+            text: 'Le week-end ne compte pas dans le délai de 24 heures. Le site, les e-mails et les conditions générales suivent la même règle. Le premier rappel part deux jours ouvrables avant, à temps pour déplacer le rendez-vous, et le second la veille.',
+          },
+          {
+            title: 'Un agenda comme page d’accueil',
+            text: 'L’administration s’ouvre sur la semaine. Chaque rendez-vous signale une allergie, un formulaire à signer ou une première visite. Le reste suit : fiches clients, forfaits, pauses, historique, e-mails envoyés et bilan du mois ou de l’année.',
+          },
+          {
+            title: 'Un catalogue modifiable sans développeur',
+            text: 'Les pages des soins sont générées à l’avance pour être rapides et bien lues par Google. Quand l’institut modifie un soin ou un prix, l’API relance la publication du site.',
+          },
+          {
+            title: 'Une livraison contrôlée',
+            text: 'GitHub Actions teste le site et l’API contre une vraie base MariaDB, puis déploie par SSH. Chaque mise en ligne sauvegarde les fichiers précédents et peut être annulée.',
+          },
+        ],
+        challenge:
+          'Deux personnes peuvent choisir la même heure au même moment. PostgreSQL savait refuser des rendez-vous qui se chevauchent avec une contrainte d’exclusion, que MariaDB ne propose pas. Chaque réservation prend donc un verrou avant de recalculer les heures libres, et des triggers relisent les rendez-vous au moment d’écrire. Même si le code se trompe, la base refuse le doublon.',
+        result:
+          'L’institut dispose d’un site, d’une réservation en ligne et d’un outil de gestion réunis au même endroit, sur un hébergement qui lui appartient. Le projet continue d’évoluer avec ses retours.',
+        next: 'Une page par famille de soins, les avis Google, la prochaine heure libre affichée sur chaque soin et une mesure des visites sans cookie sont en développement. Une liste d’attente, une aide pour choisir son soin et des articles de conseil sont envisagés ensuite.',
+        coverCaption: 'L’accueil du site Arbeauté.',
+        detailCaption: 'La première étape de la réservation : choisir un soin.',
+      },
+      en: {
+        category: 'Website and online booking',
+        summary:
+          'The website of a beauty salon in Bulle, its online booking and the tool it uses to run its days.',
+        role: 'Design, development and launch',
+        scope: 'Independent beauty salon · Bulle',
+        context:
+          'Arbeauté is run by one person, by appointment only. The website has to present the treatments, let clients book at any time and give the practitioner a tool to organise her days. The first version ran on Next.js and PostgreSQL, on my own Vercel account. The salon needed to own and pay for its hosting itself.',
+        contribution:
+          'I rewrote the application for shared hosting at Hostinger, held in the salon’s name: public pages prerendered with React Router, a PHP API and a MariaDB database. I also redesigned the visual identity, the booking journey and the administration. The new version has been live since December 22, 2026.',
+        decisions: [
+          {
+            title: 'Booking without an account or password',
+            text: 'Booking asks one question per screen: treatment, date, contact details, review. Clients can combine several treatments, pick several dates or use a session from a package. A code sent by email is enough to find their appointments again.',
+          },
+          {
+            title: 'One cancellation rule',
+            text: 'Weekends do not count towards the 24-hour notice. The website, emails and terms all follow the same rule. The first reminder goes out two working days ahead, in time to move the appointment, and the second the day before.',
+          },
+          {
+            title: 'The calendar as the home screen',
+            text: 'The administration opens on the current week. Each appointment flags an allergy, a form to sign or a first visit. The rest follows: client records, packages, breaks, history, sent emails and a monthly or yearly report.',
+          },
+          {
+            title: 'A catalogue the salon can edit',
+            text: 'Treatment pages are generated ahead of time so they load quickly and read well for Google. When the salon changes a treatment or a price, the API triggers a new publication of the site.',
+          },
+          {
+            title: 'Checked delivery',
+            text: 'GitHub Actions tests the website and the API against a real MariaDB database, then deploys over SSH. Each release backs up the previous files and can be rolled back.',
+          },
+        ],
+        challenge:
+          'Two people can pick the same time at the same moment. PostgreSQL could refuse overlapping appointments with an exclusion constraint, which MariaDB does not offer. Each booking therefore takes a lock before recalculating the free times, and triggers read the appointments again at the moment of writing. Even if the code is wrong, the database refuses the duplicate.',
+        result:
+          'The salon has a website, online booking and a management tool in one place, on hosting it owns. The project keeps evolving with its feedback.',
+        next: 'A page for each treatment family, Google reviews, the next free time on each treatment and cookie-free visit statistics are in development. A waiting list, help with choosing a treatment and advice articles are being considered after that.',
+        coverCaption: 'The Arbeauté homepage.',
+        detailCaption: 'The first step of a booking: choosing a treatment.',
+      },
+    },
+  },
+  {
     slug: 'le-caramel-artisanal',
     name: 'Le Caramel Artisanal',
-    number: '01',
     kind: 'website',
     tags: ['React Router', 'TypeScript', 'PHP', 'GitHub Actions', 'Hostinger'],
     website: 'https://lecaramelartisanal.ch/',
-    cover: '/work/captures/le-caramel-artisanal-home.jpg',
+    cover: '/work/captures/le-caramel-artisanal-homepage.jpg',
     text: {
       fr: {
         category: 'Site vitrine · Artisanat',
@@ -107,19 +197,17 @@ export const projects: Project[] = [
   {
     slug: 'belouga-tournament',
     name: 'Belouga Tournament',
-    number: '02',
     kind: 'website',
     tags: ['Next.js', 'Discord', 'Stripe', 'PostgreSQL'],
     website: 'https://belougatournament.ch',
     github: 'https://github.com/henchoznoe/BelougaTournament',
     cover: '/work/captures/belouga-home.jpg',
     detailImage: '/work/captures/belouga-tournaments.jpg',
-    detailPath: '/tournaments',
     text: {
       fr: {
         category: 'Plateforme web · E-sport',
         summary:
-          'Une plateforme pour réunir joueurs, équipes et organisateurs.',
+          'Une plateforme de tournois e-sport : inscriptions en solo ou en équipe, paiements et gestion des équipes.',
         role: 'Développement de la plateforme',
         scope: 'Organisation de tournois e-sport',
         context:
@@ -149,7 +237,8 @@ export const projects: Project[] = [
       },
       en: {
         category: 'Web platform · Esports',
-        summary: 'Bringing players, teams and tournament organisers together.',
+        summary:
+          'An esports tournament platform: solo and team registration, payments and team management.',
         role: 'Platform development',
         scope: 'Esports tournament organisation',
         context:
@@ -182,13 +271,11 @@ export const projects: Project[] = [
   {
     slug: 'aparte-events',
     name: 'Aparté Events',
-    number: '03',
     kind: 'website',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     website: 'https://aparte-events.ch',
     cover: '/work/captures/aparte-events-home.jpg',
     detailImage: '/work/captures/aparte-events-gallery.jpg',
-    detailPath: '/fr/gallery',
     text: {
       fr: {
         category: 'Site bilingue · Musique et événements',
@@ -259,86 +346,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'arbeaute',
-    name: 'Arbeauté',
-    number: '04',
-    kind: 'website',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
-    website: 'https://www.arbeaute-bulle.ch',
-    github: 'https://github.com/henchoznoe/Arbeaute',
-    cover: '/work/captures/arbeaute-home.jpg',
-    detailImage: '/work/captures/arbeaute-reservation.jpg',
-    detailPath: '/reservation',
-    text: {
-      fr: {
-        category: 'Application web · Réservation',
-        summary:
-          "De la découverte d'un soin à la réservation d'un rendez-vous.",
-        role: "Développement de l'application web",
-        scope: 'Institut de soins esthétiques · Bulle',
-        context:
-          'Arbeauté est un institut indépendant à Bulle. Le site doit présenter les prestations et permettre à la clientèle de réserver, tout en donnant à la praticienne un outil pour organiser ses journées.',
-        contribution:
-          "J'ai développé le site public et le système de réservation, ainsi que la console d'administration : agenda, rendez-vous, prestations et disponibilités. Les deux parties partagent les mêmes données.",
-        decisions: [
-          {
-            title: 'Un parcours sans compte à créer',
-            text: 'Le choix du soin, les coordonnées et le créneau composent un parcours de réservation guidé. La confirmation permet aussi de télécharger le rendez-vous au format calendrier.',
-          },
-          {
-            title: 'Des disponibilités calculées',
-            text: 'Les créneaux tiennent compte des horaires, des exceptions et des rendez-vous existants, avec le temps de préparation et de nettoyage.',
-          },
-          {
-            title: 'Une base commune',
-            text: "Next.js relie l'interface publique et l'administration. Prisma et PostgreSQL structurent les prestations, les horaires et les réservations.",
-          },
-        ],
-        challenge:
-          "Deux personnes peuvent choisir le même créneau au même moment. Le contrôle dans l'interface ne suffit pas : une contrainte d'exclusion dans PostgreSQL empêche l'enregistrement de rendez-vous qui se chevauchent.",
-        result:
-          "Le site public propose les prestations et la réservation en ligne. La console permet de gérer les rendez-vous et les exceptions d'ouverture depuis le même outil.",
-        coverCaption: "L'accueil du site public Arbeauté.",
-        detailCaption:
-          'Le début du parcours de réservation, accessible sans compte.',
-      },
-      en: {
-        category: 'Web application · Booking',
-        summary: 'From discovering a treatment to booking an appointment.',
-        role: 'Web application development',
-        scope: 'Independent beauty salon · Bulle',
-        context:
-          'Arbeauté is an independent beauty salon in Bulle. The website introduces its treatments and lets clients book appointments while giving the practitioner a tool to organise her working day.',
-        contribution:
-          'I developed the public website and booking system, together with the administration console: calendar, appointments, treatments and availability. Both sides share the same data.',
-        decisions: [
-          {
-            title: 'No account required to book',
-            text: 'Treatment selection, contact details and a time slot form a guided booking journey. The confirmation also provides a downloadable calendar event.',
-          },
-          {
-            title: 'Calculated availability',
-            text: 'Available slots account for working hours, exceptions and existing appointments, including preparation and cleaning time.',
-          },
-          {
-            title: 'A shared foundation',
-            text: 'Next.js connects the public interface and administration. Prisma and PostgreSQL organise treatments, opening hours and bookings.',
-          },
-        ],
-        challenge:
-          'Two people can select the same time slot simultaneously. An interface check alone is not enough: a PostgreSQL exclusion constraint prevents overlapping appointments from being saved.',
-        result:
-          'The public website offers treatment information and online booking. The console provides appointment and opening-hour management in the same application.',
-        coverCaption: 'The Arbeauté public homepage.',
-        detailCaption:
-          'The start of the booking journey, with no account required.',
-      },
-    },
-  },
-  {
     slug: 'gitsetup',
     name: 'GitSetup',
-    number: '05',
     kind: 'cli',
     tags: ['TypeScript', 'Node.js', 'Git', 'SSH / GPG'],
     github: 'https://github.com/henchoznoe/GitSetup',
@@ -346,7 +355,7 @@ export const projects: Project[] = [
       fr: {
         category: 'Outil développeur · Open source',
         summary:
-          'Un environnement Git prêt à travailler, identité par identité.',
+          'Un outil en ligne de commande qui configure Git, SSH et GPG sur un Mac, avec plusieurs identités.',
         role: "Développement d'un outil CLI",
         scope: 'Configuration Git sur macOS',
         context:
@@ -372,12 +381,13 @@ export const projects: Project[] = [
         result:
           "GitSetup propose un assistant, une gestion des profils et une prévisualisation des changements. Son code et ses instructions d'installation sont disponibles sur GitHub.",
         coverCaption:
-          "Exemple de commande : prévisualiser la configuration sans l'appliquer.",
+          'Un dry-run : GitSetup annonce ce qu’il ferait, sans rien modifier.',
         detailCaption: 'Les trois éléments reliés par un profil GitSetup.',
       },
       en: {
         category: 'Developer tool · Open source',
-        summary: 'A Git environment ready to work, one identity at a time.',
+        summary:
+          'A command-line tool that sets up Git, SSH and GPG on a Mac, with several identities.',
         role: 'CLI tool development',
         scope: 'Git configuration on macOS',
         context:
@@ -403,7 +413,7 @@ export const projects: Project[] = [
         result:
           'GitSetup provides a wizard, profile management and a change preview. Its source code and installation instructions are available on GitHub.',
         coverCaption:
-          'Example command: preview configuration changes without applying them.',
+          'A dry run: GitSetup lists what it would do and changes nothing.',
         detailCaption: 'The three elements connected by a GitSetup profile.',
       },
     },
@@ -411,13 +421,13 @@ export const projects: Project[] = [
   {
     slug: 'netviewer',
     name: 'NetViewer',
-    number: '06',
     kind: 'internal',
     tags: ['React', 'TypeScript', 'Java / JAX-RS', 'MariaDB'],
     text: {
       fr: {
         category: 'Projet de formation · EMF',
-        summary: "Moderniser l'interface d'un outil de configuration réseau.",
+        summary:
+          'La nouvelle interface d’un outil qui configure le réseau des salles de classe de l’EMF.',
         role: 'Refonte frontend et contribution backend',
         scope: 'Projet interne EMF · Janv. — mai 2024',
         context:
@@ -449,7 +459,8 @@ export const projects: Project[] = [
       },
       en: {
         category: 'Coursework · EMF',
-        summary: 'Modernising the interface of a network configuration tool.',
+        summary:
+          'The new interface of a tool that configures classroom networks at EMF.',
         role: 'Frontend redesign and backend contributions',
         scope: 'Internal EMF project · Jan. — May 2024',
         context:

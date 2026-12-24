@@ -1,6 +1,6 @@
 # Portfolio — Noé Henchoz
 
-A bilingual French/English developer portfolio for recruiters and professional contacts. Built with Next.js App Router, strict TypeScript, Tailwind CSS, and Framer Motion. Editorial pages are generated at build time, with a light theme and locally hosted Manrope font.
+A bilingual French/English developer portfolio for recruiters and professional contacts. Built with Next.js App Router, strict TypeScript, and Tailwind CSS. Editorial pages are generated at build time, with a light theme and locally hosted Manrope font.
 
 ## Development
 
@@ -30,7 +30,7 @@ Direct dependencies and security overrides use exact versions. `savePrefix: ''` 
 ## Structure and conventions
 
 - `app/[locale]`: `/fr` and `/en`, with `/fr/projets/[slug]` and `/en/projects/[slug]` case studies.
-- `components/portfolio`: server-rendered content, interactive navigation, and progressive reveal effects.
+- `components/portfolio`: server-rendered content and interactive navigation.
 - `lib/config/portfolio.ts` and `lib/config/projects.ts`: typed profile, translations, and project content.
 - `lib/config/seo.ts`: shared metadata and structured data.
 - `lib/styles.ts`: reusable Tailwind compositions; `app/globals.css`: theme, base styles, and necessary global fallbacks.

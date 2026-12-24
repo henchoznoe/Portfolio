@@ -22,8 +22,8 @@ export const GET = async (
         justifyContent: 'space-between',
         width: '100%',
         height: '100%',
-        background: '#f7f9fc',
-        color: '#1e293b',
+        background: '#fafafa',
+        color: '#17181a',
         padding: '64px 80px',
       }}
     >
@@ -39,12 +39,12 @@ export const GET = async (
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <span style={{ fontSize: 100, fontWeight: 700, letterSpacing: '-5px' }}>
-          Noé Henchoz.
+          Noé Henchoz
         </span>
         <span style={{ fontSize: 36, color: '#275be8', marginTop: 16 }}>
           {locale === 'fr'
-            ? 'Développement logiciel. Besoins concrets.'
-            : 'Software development. Real needs.'}
+            ? 'Sites et applications web'
+            : 'Websites and web applications'}
         </span>
       </div>
       <div style={{ display: 'flex', fontSize: 22 }}>
