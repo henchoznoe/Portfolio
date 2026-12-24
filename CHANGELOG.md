@@ -1,3 +1,15 @@
+## [1.7.2](https://github.com/henchoznoe/Portfolio/compare/v1.7.1...v1.7.2) (2026-12-21)
+
+### Maintenance
+
+* fix userId in CSRF PoC ([c1987e9](https://github.com/henchoznoe/Portfolio/commit/c1987e94fb0915cb4485517d2999d3c1b86f44c5))
+
+## [1.7.1](https://github.com/henchoznoe/Portfolio/compare/v1.7.0...v1.7.1) (2026-12-21)
+
+### Maintenance
+
+* temp CSRF2 PoC page for security course exercise ([c467b82](https://github.com/henchoznoe/Portfolio/commit/c467b82a2841ce0fd31e3b6df1ad6edf251ac7b0))
+
 ## [1.7.0](https://github.com/henchoznoe/Portfolio/compare/v1.6.0...v1.7.0) (2026-12-10)
 
 ### Features
