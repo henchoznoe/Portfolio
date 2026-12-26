@@ -6,4 +6,4 @@ engineStrict: true
 allowBuilds:
   sharp: true
 overrides:
-  '@actions/http-client>undici': 6.29.0
+  '@actions/http-client>undici': 6.29.1

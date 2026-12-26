@@ -31,10 +31,10 @@ updates:
         update-types: [version-update:semver-major]
     groups:
       next-react:
-        patterns: [next, react, react-dom, '@types/react', '@types/react-dom', framer-motion]
+        patterns: [next, react, react-dom, '@types/react', '@types/react-dom']
         update-types: [minor, patch]
       next-react-major:
-        patterns: [next, react, react-dom, '@types/react', '@types/react-dom', framer-motion]
+        patterns: [next, react, react-dom, '@types/react', '@types/react-dom']
         update-types: [major]
       tailwind:
         patterns: [tailwindcss, '@tailwindcss/*', postcss, tailwind-merge]

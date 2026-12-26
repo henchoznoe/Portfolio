@@ -122,18 +122,18 @@ export const projects: Project[] = [
     kind: 'website',
     tags: ['React Router', 'TypeScript', 'PHP', 'GitHub Actions', 'Hostinger'],
     website: 'https://lecaramelartisanal.ch/',
-    cover: '/work/captures/le-caramel-artisanal-homepage.jpg',
+    cover: '/work/captures/le-caramel-artisanal-workshop.jpg',
     text: {
       fr: {
         category: 'Site vitrine · Artisanat',
         summary:
-          'Un site vitrine artisanal, du développement au déploiement automatisé sur Hostinger.',
+          'Le site d’une famille de Rougemont qui fabrique ses caramels, construit autour des photos de l’atelier.',
         role: 'Refonte du site et automatisation de la livraison',
         scope: 'Entreprise familiale · Rougemont',
         context:
           'Le Caramel Artisanal présente les douceurs de la famille Yersin-Hoffer, à Rougemont. Le site met en valeur les produits, leur origine et l’histoire familiale, puis permet de prendre contact pour une demande. Il reste un site vitrine, sans vente en ligne.',
         contribution:
-          'J’ai repensé le site en React et TypeScript avec React Router, des photographies adaptées aux écrans et des pages produits pré-rendues. Une API PHP traite les demandes de contact. J’ai aussi mis en place la CI et le déploiement vers Hostinger avec GitHub Actions.',
+          'J’ai repensé le site en React et TypeScript avec React Router, des photographies adaptées aux écrans et des pages produits pré-rendues. En décembre 2026, j’ai refait le design autour de l’atelier : photos de la fabrication, titres factuels et plaque de caramel en 3D, dessinée en CSS, qui se découpe au défilement. Une API PHP traite les demandes de contact, et le lien d’un produit préremplit le formulaire pour une commande. J’ai aussi mis en place la CI et le déploiement vers Hostinger avec GitHub Actions.',
         decisions: [
           {
             title: 'Pré-rendre les pages',
@@ -159,13 +159,13 @@ export const projects: Project[] = [
       en: {
         category: 'Showcase website · Artisan business',
         summary:
-          'An artisan showcase website, from development to automated deployment on Hostinger.',
+          'The website of a family in Rougemont that makes its own caramels, built around photographs of the workshop.',
         role: 'Website redesign and delivery automation',
         scope: 'Family business · Rougemont',
         context:
           'Le Caramel Artisanal showcases the sweets made by the Yersin-Hoffer family in Rougemont. The website presents the products, their origins and the family’s story, then lets visitors get in touch with an enquiry. It remains a showcase website, with no online shop.',
         contribution:
-          'I redesigned the website in React and TypeScript with React Router, responsive photographs and pre-rendered product pages. A PHP API handles contact enquiries. I also set up CI and deployment to Hostinger through GitHub Actions.',
+          'I redesigned the website in React and TypeScript with React Router, responsive photographs and pre-rendered product pages. In December 2026, I reworked the design around the workshop: photographs of the making, factual headings and a 3D slab of caramel, drawn in CSS, that is cut into squares as you scroll. A PHP API handles contact enquiries, and a product’s link prefills the form for an order. I also set up CI and deployment to Hostinger through GitHub Actions.',
         decisions: [
           {
             title: 'Pre-render the pages',
