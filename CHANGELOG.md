@@ -1,3 +1,17 @@
+## [1.8.1](https://github.com/henchoznoe/Portfolio/compare/v1.8.0...v1.8.1) (2026-12-26)
+
+### Bug Fixes
+
+* **portfolio:** update Le Caramel Artisanal after its redesign ([ee40f4a](https://github.com/henchoznoe/Portfolio/commit/ee40f4a129c5e84a8aa95b44de2fbff20ebde5f4))
+
+### Maintenance
+
+* **deps:** update dependencies and patch security advisories ([194f8f4](https://github.com/henchoznoe/Portfolio/commit/194f8f41b9dd83acdb887512ff79f76eba928d01))
+
+### Continuous Integration
+
+* **deps:** update pinned GitHub Actions ([2fb70e2](https://github.com/henchoznoe/Portfolio/commit/2fb70e29a38081ac358e76b5262039f888b123f2))
+
 ## [1.8.0](https://github.com/henchoznoe/Portfolio/compare/v1.7.2...v1.8.0) (2026-12-24)
 
 ### Features
