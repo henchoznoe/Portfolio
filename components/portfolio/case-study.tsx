@@ -2,7 +2,12 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { JsonLd } from '@/components/seo/json-ld'
-import { copy, type Locale, projectPath } from '@/lib/config/portfolio'
+import {
+  copy,
+  type Locale,
+  projectPath,
+  siteConfig,
+} from '@/lib/config/portfolio'
 import { type Project, projects } from '@/lib/config/projects'
 import { createProjectJsonLd } from '@/lib/config/seo'
 import { container, textLink } from '@/lib/styles'
@@ -73,7 +78,18 @@ export const CaseStudy = ({ project, locale }: Readonly<CaseStudyProps>) => {
               {text.coverCaption}
             </figcaption>
           </figure>
-          <dl className="mt-10 grid gap-6 pb-10 md:mt-12 md:grid-cols-3 md:gap-12 md:pb-12 [&_dt]:text-sm [&_dt]:text-muted">
+          <dl className="mt-10 grid gap-6 pb-10 md:mt-12 md:grid-cols-4 md:gap-8 md:pb-12 [&_dt]:text-sm [&_dt]:text-muted">
+            <div>
+              <dt>{t.developer}</dt>
+              <dd>
+                <Link
+                  className="underline decoration-ink/25 underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                  href={`/${locale}`}
+                >
+                  {siteConfig.name}
+                </Link>
+              </dd>
+            </div>
             <div>
               <dt>{t.role}</dt>
               <dd>{text.role}</dd>
