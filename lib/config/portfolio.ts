@@ -17,12 +17,12 @@ export const siteConfig = {
   linkedin: 'https://www.linkedin.com/in/henchoznoe/',
   location: 'Bulle, Fribourg, CH',
   title: {
-    fr: 'Noé Henchoz — Développement logiciel',
-    en: 'Noé Henchoz — Software development',
+    fr: 'Noé Henchoz, développeur web à Bulle (Suisse)',
+    en: 'Noé Henchoz, web developer in Bulle, Switzerland',
   },
   description: {
-    fr: 'Étudiant en informatique à la HEIA-FR, orientation développement logiciel. Découvrez mes applications web, mes outils et mon parcours.',
-    en: 'Software engineering student at HEIA-FR, Switzerland. Explore my web applications, developer tools and background.',
+    fr: 'Noé Henchoz est étudiant en informatique à la HEIA-FR et développeur web à Bulle. Il a réalisé Arbeauté, Belouga Tournament et Aparté Events.',
+    en: 'Noé Henchoz is a computer science student at HEIA-FR and a web developer in Bulle, Switzerland. He built Arbeauté, Belouga Tournament and Aparté Events.',
   },
 } as const
 
@@ -91,6 +91,7 @@ interface PortfolioCopy {
   }
   caseStudy: {
     back: string
+    developer: string
     role: string
     scope: string
     tools: string
@@ -263,6 +264,7 @@ export const copy: Localized<PortfolioCopy> = {
     },
     caseStudy: {
       back: 'Tous les projets',
+      developer: 'Développeur',
       role: 'Contribution',
       scope: 'Contexte',
       tools: 'Technologies',
@@ -434,6 +436,7 @@ export const copy: Localized<PortfolioCopy> = {
     },
     caseStudy: {
       back: 'All projects',
+      developer: 'Developer',
       role: 'Contribution',
       scope: 'Context',
       tools: 'Technologies',

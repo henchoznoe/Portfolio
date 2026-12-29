@@ -16,6 +16,8 @@ interface ProjectText {
 
 export interface Project {
   slug: string
+  /** Date of the last change to the case study's facts (sitemap and JSON-LD). */
+  updated: string
   name: string
   tags: string[]
   kind: 'website' | 'cli' | 'internal'
@@ -29,6 +31,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'arbeaute',
+    updated: '2026-12-25',
     name: 'Arbeauté',
     kind: 'website',
     tags: ['React Router', 'TypeScript', 'PHP', 'MariaDB', 'GitHub Actions'],
@@ -118,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'le-caramel-artisanal',
+    updated: '2026-12-26',
     name: 'Le Caramel Artisanal',
     kind: 'website',
     tags: ['React Router', 'TypeScript', 'PHP', 'GitHub Actions', 'Hostinger'],
@@ -192,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'belouga-tournament',
+    updated: '2026-12-25',
     name: 'Belouga Tournament',
     kind: 'website',
     tags: ['Next.js', 'Discord', 'Stripe', 'PostgreSQL'],
@@ -266,6 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'aparte-events',
+    updated: '2026-12-25',
     name: 'Aparté Events',
     kind: 'website',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
@@ -343,6 +349,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gitsetup',
+    updated: '2026-12-25',
     name: 'GitSetup',
     kind: 'cli',
     tags: ['TypeScript', 'Node.js', 'Git', 'SSH / GPG'],
@@ -416,6 +423,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'netviewer',
+    updated: '2026-12-25',
     name: 'NetViewer',
     kind: 'internal',
     tags: ['React', 'TypeScript', 'Java / JAX-RS', 'MariaDB'],

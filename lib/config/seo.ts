@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { type Locale, projectPath, siteConfig } from './portfolio'
+import { copy, type Locale, projectPath, siteConfig } from './portfolio'
 import { additionalProjects, type Project, projects } from './projects'
 
 const localizedPageUrl = (locale: Locale, slug?: string) =>
@@ -48,39 +48,50 @@ export const pageMetadata = (locale: Locale, project?: Project): Metadata => {
   }
 }
 
-const person = {
+/** ISO dates sort alphabetically. */
+export const lastUpdated = projects
+  .map(project => project.updated)
+  .sort()
+  .at(-1)
+
+const personId = `${siteConfig.url}/#person`
+
+const createPerson = (locale: Locale) => ({
   '@type': 'Person',
-  '@id': `${siteConfig.url}/#person`,
+  '@id': personId,
   name: siteConfig.name,
   url: siteConfig.url,
+  description: siteConfig.description[locale],
+  jobTitle:
+    locale === 'fr'
+      ? 'Étudiant en informatique et développeur web'
+      : 'Computer science student and web developer',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Haute école d’ingénierie et d’architecture de Fribourg',
+    alternateName: 'HEIA-FR',
+    url: 'https://www.heia-fr.ch/',
+  },
+  alumniOf: {
+    '@type': 'EducationalOrganization',
+    name: 'École des Métiers de Fribourg',
+    alternateName: 'EMF',
+  },
   sameAs: [siteConfig.github, siteConfig.linkedin],
   image: `${siteConfig.url}/img/noe-henchoz.jpeg`,
-  knowsAbout: [
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Node.js',
-    'NestJS',
-    'PostgreSQL',
-    'Prisma',
-    'PHP',
-    'MariaDB',
-    'JAX-RS',
-    'Git',
-    'Docker',
-  ],
+  knowsAbout: copy[locale].skills.groups.flatMap(group => group.skills),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Bulle',
     addressRegion: 'Fribourg',
     addressCountry: 'CH',
   },
-}
+})
 
 export const createPortfolioJsonLd = (locale: Locale) => ({
   '@context': 'https://schema.org',
   '@graph': [
-    person,
+    createPerson(locale),
     {
       '@type': 'ProfilePage',
       '@id': `${siteConfig.url}/${locale}#profile`,
@@ -88,7 +99,8 @@ export const createPortfolioJsonLd = (locale: Locale) => ({
       name: siteConfig.title[locale],
       description: siteConfig.description[locale],
       inLanguage: locale,
-      mainEntity: { '@id': person['@id'] },
+      dateModified: lastUpdated,
+      mainEntity: { '@id': personId },
     },
     {
       '@type': 'ItemList',
@@ -115,18 +127,34 @@ export const createPortfolioJsonLd = (locale: Locale) => ({
   ],
 })
 
-export const createProjectJsonLd = (project: Project, locale: Locale) => ({
-  '@context': 'https://schema.org',
-  '@type': 'CreativeWork',
-  name: project.name,
-  description: project.text[locale].summary,
-  url: `${siteConfig.url}${projectPath(locale, project.slug)}`,
-  inLanguage: locale,
-  keywords: project.tags.join(', '),
-  ...(project.cover ? { image: `${siteConfig.url}${project.cover}` } : {}),
-  contributor: {
-    '@type': 'Person',
-    name: siteConfig.name,
-    url: siteConfig.url,
-  },
-})
+export const createProjectJsonLd = (project: Project, locale: Locale) => {
+  const url = `${siteConfig.url}${projectPath(locale, project.slug)}`
+  const person = { '@id': personId }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      createPerson(locale),
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: `${project.name} — ${project.text[locale].category}`,
+        description: project.text[locale].summary,
+        url,
+        inLanguage: locale,
+        dateModified: project.updated,
+        author: person,
+        ...(project.cover
+          ? { image: `${siteConfig.url}${project.cover}` }
+          : {}),
+        about: {
+          '@type': 'CreativeWork',
+          name: project.name,
+          url: project.website ?? project.github,
+          keywords: project.tags.join(', '),
+          // NetViewer already existed: he contributed to it.
+          [project.kind === 'internal' ? 'contributor' : 'creator']: person,
+        },
+      },
+    ],
+  }
+}
