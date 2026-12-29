@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/henchoznoe/Portfolio/compare/v1.8.1...v1.9.0) (2026-12-29)
+
+### Features
+
+* **seo:** identify the author on every page for search and AI engines ([24c836c](https://github.com/henchoznoe/Portfolio/commit/24c836c60cbcd1130eb3dd3f31bcbfc39e881f96))
+
 ## [1.8.1](https://github.com/henchoznoe/Portfolio/compare/v1.8.0...v1.8.1) (2026-12-26)
 
 ### Bug Fixes
