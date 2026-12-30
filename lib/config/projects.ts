@@ -31,11 +31,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'arbeaute',
-    updated: '2026-12-25',
+    updated: '2026-12-30',
     name: 'Arbeauté',
     kind: 'website',
     tags: ['React Router', 'TypeScript', 'PHP', 'MariaDB', 'GitHub Actions'],
     website: 'https://www.arbeaute-bulle.ch',
+    github: 'https://github.com/henchoznoe/Arbeaute',
     cover: '/work/captures/arbeaute-homepage.jpg',
     detailImage: '/work/captures/arbeaute-booking.jpg',
     text: {
@@ -48,7 +49,7 @@ export const projects: Project[] = [
         context:
           'Arbeauté est tenu par une seule personne, qui reçoit sur rendez-vous. Le site doit présenter les soins, laisser la clientèle réserver à toute heure et donner à la praticienne un outil pour organiser ses journées. La première version tournait sur Next.js et PostgreSQL, sur mon propre compte Vercel. L’institut devait pouvoir posséder et payer lui-même son hébergement.',
         contribution:
-          'J’ai réécrit l’application pour un hébergement mutualisé Hostinger, au nom de l’institut : pages publiques prérendues avec React Router, API en PHP et base MariaDB. J’ai aussi repensé l’identité visuelle, le parcours de réservation et l’administration. La nouvelle version est en ligne depuis le 22 décembre 2026.',
+          'J’ai réécrit l’application pour un hébergement mutualisé Hostinger, au nom de l’institut : pages publiques prérendues avec React Router, API en PHP et base MariaDB. J’ai aussi repensé l’identité visuelle, le parcours de réservation et l’administration. La nouvelle version est en ligne depuis le 22 décembre 2026, et son code est public.',
         decisions: [
           {
             title: 'Réserver sans compte ni mot de passe',
@@ -64,7 +65,7 @@ export const projects: Project[] = [
           },
           {
             title: 'Un catalogue modifiable sans développeur',
-            text: 'Les pages des soins sont générées à l’avance pour être rapides et bien lues par Google. Quand l’institut modifie un soin ou un prix, l’API relance la publication du site.',
+            text: 'Les pages des soins sont générées à l’avance pour être rapides et bien lues par Google. Quand l’institut modifie un soin ou un prix, le site l’affiche aussitôt, et les pages générées sont refaites la nuit suivante.',
           },
           {
             title: 'Une livraison contrôlée',
@@ -87,7 +88,7 @@ export const projects: Project[] = [
         context:
           'Arbeauté is run by one person, by appointment only. The website has to present the treatments, let clients book at any time and give the practitioner a tool to organise her days. The first version ran on Next.js and PostgreSQL, on my own Vercel account. The salon needed to own and pay for its hosting itself.',
         contribution:
-          'I rewrote the application for shared hosting at Hostinger, held in the salon’s name: public pages prerendered with React Router, a PHP API and a MariaDB database. I also redesigned the visual identity, the booking journey and the administration. The new version has been live since December 22, 2026.',
+          'I rewrote the application for shared hosting at Hostinger, held in the salon’s name: public pages prerendered with React Router, a PHP API and a MariaDB database. I also redesigned the visual identity, the booking journey and the administration. The new version has been live since December 22, 2026, and its code is public.',
         decisions: [
           {
             title: 'Booking without an account or password',
@@ -103,7 +104,7 @@ export const projects: Project[] = [
           },
           {
             title: 'A catalogue the salon can edit',
-            text: 'Treatment pages are generated ahead of time so they load quickly and read well for Google. When the salon changes a treatment or a price, the API triggers a new publication of the site.',
+            text: 'Treatment pages are generated ahead of time so they load quickly and read well for Google. When the salon changes a treatment or a price, the site shows it at once, and the generated pages are rebuilt the following night.',
           },
           {
             title: 'Checked delivery',
