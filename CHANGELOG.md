@@ -1,3 +1,9 @@
+## [1.9.1](https://github.com/henchoznoe/Portfolio/compare/v1.9.0...v1.9.1) (2026-12-30)
+
+### Bug Fixes
+
+* **portfolio:** link the public Arbeauté repository ([38e73c9](https://github.com/henchoznoe/Portfolio/commit/38e73c9c435ff7bd9dd2b802b2559ebaf2697451))
+
 ## [1.9.0](https://github.com/henchoznoe/Portfolio/compare/v1.8.1...v1.9.0) (2026-12-29)
 
 ### Features
